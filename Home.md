@@ -66,35 +66,35 @@ Les applications enregistrées dans Entra ID ont-elles des permissions justifié
 ## Architecture de l'écosystème IAM-Lab Framework
 
 ```
-┌────────────────────────────────────────────────────────────────────┐
-│                     IAM-Lab Framework — v2                         │
-│                                                                    │
-│  iam-foundation-lab              IAM-Lab-Identity-Lifecycle        │
+┌───────────────────────────────────────────────────────────────────┐
+│                     IAM-Lab Framework — v2                        │
+│                                                                   │
+│  iam-foundation-lab              IAM-Lab-Identity-Lifecycle       │
 │  ┌─────────────────────┐        ┌──────────────────────────┐      │
 │  │ Audit AD            │        │ Joiner / Mover / Leaver  │      │
 │  │ Migration Entra ID  │        │ Audit orphelins          │      │
 │  │ Fédération OIDC     │        │ Matrice RBAC             │      │
 │  └──────────┬──────────┘        └─────────────┬────────────┘      │
 │             └──────────────┬─────────────────┘                    │
-│                            ▼                                       │
-│                  iam-governance-lab                                │
+│                            ▼                                      │
+│                  iam-governance-lab                               │
 │          ┌───────────────────────────────────┐                    │
 │          │ Recertification · Désactivation   │                    │
-│          │ Campagnes d'audit · Score          │                    │
+│          │ Campagnes d'audit · Score         │                    │
 │          └──────────────┬────────────────────┘                    │
-│                         │                                          │
+│                         │                                         │
 │          ┌──────────────┴────────────────────┐                    │
-│          ▼                                    ▼                    │
-│  iam-federation-lab                  iam-evidence-sealer           │
+│          ▼                                    ▼                   │
+│  iam-federation-lab                  iam-evidence-sealer          │
 │  ┌────────────────────────┐         ┌──────────────────────┐      │
-│  │ D1 MFA Coverage        │         │ SHA-256 · X.509       │      │
-│  │ D2 Legacy Auth         │         │ RFC 3161 TSA          │      │
-│  │ D3 Conditional Access  │         │ Manifeste JSON        │      │
-│  │ D4 OAuth/OIDC Apps     │         │ (couche transversale) │      │
+│  │ D1 MFA Coverage        │         │ SHA-256 · X.509      │      │
+│  │ D2 Legacy Auth         │         │ RFC 3161 TSA         │      │
+│  │ D3 Conditional Access  │         │ Manifeste JSON       │      │
+│  │ D4 OAuth/OIDC Apps     │         │ (couche transversale)│      │
 │  │ D5 Federation & Guests │         └──────────────────────┘      │
-│  │ D6 Hybrid Sync         │                                        │
-│  └────────────────────────┘                                        │
-└────────────────────────────────────────────────────────────────────┘
+│  │ D6 Hybrid Sync         │                                       │
+│  └────────────────────────┘                                       │
+└───────────────────────────────────────────────────────────────────┘
 ```
 
 `iam-federation-lab` et `iam-evidence-sealer` sont tous deux des couches transversales :
